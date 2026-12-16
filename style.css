@@ -1,0 +1,409 @@
+/* Rent & Go TIA — dark luxury automotive landing page (mobile-first) */
+
+:root {
+  --black: #0B0A09;
+  --charcoal: #171614;
+  --charcoal-2: #1D1B18;
+  --ivory: #EFE6D4;
+  --ivory-dim: rgba(239, 230, 212, 0.78);
+  --gold: #C2A05A;
+  --gold-light: #D4B673;
+  --gold-muted: #A98A4C;
+  --gold-deep: #8F7442;
+  --gold-line: rgba(194, 160, 90, 0.42);
+
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --app-h: 100svh;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: var(--app-h);
+  background:
+    radial-gradient(110% 55% at 50% 18%, #1A1917 0%, rgba(26, 25, 23, 0) 62%),
+    linear-gradient(180deg, #0E0D0C 0%, var(--black) 55%, #0D0C0B 100%);
+  background-color: var(--black);
+  color: var(--ivory);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: var(--app-h);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding:
+    max(clamp(22px, 5.2vh, 48px), env(safe-area-inset-top))
+    clamp(20px, 6vw, 28px)
+    max(clamp(14px, 2.4vh, 22px), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 3.2vh, 34px);
+}
+
+/* ---------- Brand block ---------- */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.brand__logo {
+  display: block;
+  width: auto;
+  height: clamp(112px, 21.6vh, 193px);
+  max-width: 56vw;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.brand__category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: clamp(14px, 2.4vh, 22px) 0 0;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* compensate for trailing letter-spacing so the label stays optically centred */
+.brand__category span:not(.rule) { margin-right: -0.42em; }
+
+.rule {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(194, 160, 90, 0), var(--gold-muted));
+  position: relative;
+}
+.rule::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  background: var(--gold-muted);
+  transform: rotate(45deg) scale(0.7);
+}
+.rule--right {
+  transform: scaleX(-1);
+}
+
+.brand__name {
+  margin: clamp(6px, 1.1vh, 10px) 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(38px, 11vw, 48px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--gold-light);
+}
+
+.brand__slogan {
+  margin: clamp(8px, 1.3vh, 12px) 0 0;
+  max-width: 22em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(17px, 4.9vw, 20px);
+  line-height: 1.3;
+  color: var(--ivory);
+  opacity: 0.88;
+}
+
+.divider {
+  display: block;
+  width: min(210px, 62%);
+  height: auto;
+  margin-top: clamp(10px, 1.8vh, 16px);
+  stroke: var(--gold-muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.divider__line { stroke: var(--gold-line); }
+.divider__dot { fill: var(--gold-muted); stroke: none; }
+.divider__car { stroke: var(--gold-muted); stroke-width: 1.1; }
+.divider__car circle { fill: var(--black); }
+.divider__car .window { fill: rgba(194, 160, 90, 0.14); stroke-width: 0.8; }
+
+/* ---------- Buttons ---------- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(11px, 1.7vh, 15px);
+  width: 100%;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: clamp(56px, 7.3vh, 62px);
+  padding: 0 18px 0 10px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.btn__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.btn__icon svg { width: 20px; height: 20px; display: block; }
+
+.btn__label { flex: 1; min-width: 0; }
+
+.btn__arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+.btn__arrow svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Gold: Google review — muted, satin metal rather than shine */
+.btn--gold {
+  background: linear-gradient(180deg, #CDAE6A 0%, #B99752 100%);
+  color: #12100D;
+  border: 1px solid rgba(232, 212, 160, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.28), 0 6px 16px -12px rgba(0, 0, 0, 0.8);
+}
+.btn--gold .btn__icon {
+  color: #12100D;
+  background: rgba(18, 16, 13, 0.08);
+  border: 1px solid rgba(18, 16, 13, 0.22);
+}
+.btn--gold .btn__arrow { color: #12100D; }
+
+/* Charcoal: Instagram & WhatsApp */
+.btn--dark {
+  background: linear-gradient(180deg, var(--charcoal-2) 0%, var(--charcoal) 100%);
+  color: var(--ivory);
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 6px 16px -12px rgba(0, 0, 0, 0.8);
+}
+.btn--dark .btn__icon {
+  color: var(--gold);
+  background: rgba(194, 160, 90, 0.07);
+  border: 1px solid rgba(194, 160, 90, 0.26);
+}
+.btn--dark .btn__arrow { color: var(--gold); }
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover .btn__arrow { transform: translateX(3px); }
+  .btn--dark:hover { border-color: var(--gold); background: #201E1B; }
+  .btn--gold:hover { background: linear-gradient(180deg, #D3B572 0%, #BF9D58 100%); }
+}
+
+.btn:active { transform: scale(0.985); }
+.btn:active .btn__arrow { transform: translateX(3px); }
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Location ---------- */
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ivory);
+  opacity: 0.85;
+  text-align: center;
+}
+
+.location__pin {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+.location__pin circle { fill: rgba(194, 160, 90, 0.16); }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4em;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid rgba(194, 160, 90, 0.18);
+  white-space: nowrap;
+  font-size: clamp(11.5px, 3.45vw, 14px);
+  color: var(--ivory-dim);
+}
+
+.footer__made {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08em;
+}
+
+.footer__brand {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.82em;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* ---------- Decorations ---------- */
+
+.decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.decor svg { position: absolute; stroke: var(--gold-muted); }
+
+.decor__flight {
+  top: max(14px, env(safe-area-inset-top));
+  left: -6px;
+  width: clamp(120px, 30vw, 170px);
+  opacity: 0.58;
+}
+.flight-path {
+  stroke-width: 1;
+  stroke-dasharray: 1.5 5;
+  stroke-linecap: round;
+}
+.plane path { fill: var(--gold-muted); stroke: none; }
+
+.decor__road--top {
+  top: 0;
+  right: 0;
+  width: clamp(92px, 24vw, 140px);
+  opacity: 0.38;
+  stroke-width: 1;
+}
+.decor__road .thin { stroke-width: 0.6; opacity: 0.7; }
+
+
+/* ---------- Entrance animation ---------- */
+
+.js .brand,
+.js .actions .btn,
+.js .location,
+.js .footer {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.js.is-ready .brand,
+.js.is-ready .actions .btn,
+.js.is-ready .location,
+.js.is-ready .footer {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js.is-ready .actions .btn:nth-child(1) { transition-delay: 0.12s; }
+.js.is-ready .actions .btn:nth-child(2) { transition-delay: 0.2s; }
+.js.is-ready .actions .btn:nth-child(3) { transition-delay: 0.28s; }
+.js.is-ready .location { transition-delay: 0.36s; }
+.js.is-ready .footer { transition-delay: 0.42s; }
+
+/* After entrance, restore the quick tap/hover transitions */
+.js.is-settled .actions .btn {
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .brand, .js .actions .btn, .js .location, .js .footer {
+    opacity: 1; transform: none; transition: none !important;
+  }
+}
+
+/* ---------- Small & short screens ---------- */
+
+@media (max-width: 350px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  .btn { font-size: 12.8px; letter-spacing: 0; gap: 10px; min-height: 54px; padding-right: 14px; }
+  .btn__label { white-space: nowrap; }
+  .btn__icon { width: 36px; height: 36px; }
+  .brand__category { letter-spacing: 0.34em; gap: 10px; }
+  .rule { width: 28px; }
+  .location { font-size: 16px; }
+}
+
+@media (max-height: 640px) {
+  .brand__logo { height: 101px; }
+  .btn { min-height: 52px; }
+  .decor__flight { opacity: 0.46; }
+}
+
+/* ---------- Desktop (secondary) ---------- */
+
+@media (min-width: 768px) {
+  .page { max-width: 420px; }
+  .decor__flight { left: 8vw; top: 10vh; width: 200px; }
+  .decor__road--top { width: 200px; right: 6vw; }
+}
